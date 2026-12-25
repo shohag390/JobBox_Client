@@ -1,14 +1,42 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import logo from "../../assets/images/top_logo.png";
 import { IoIosArrowRoundForward } from "react-icons/io";
+import { use } from "react";
+import { AuthContext } from "../../context/AuthContext/AuthContext";
+import Swal from "sweetalert2";
 
 const Login = () => {
+  const { loginUser } = use(AuthContext);
+  const navigate = useNavigate();
+
   const handleLogin = (e) => {
     e.preventDefault();
     const from = e.target;
     const email = from.email.value;
     const password = from.password.value;
-    console.log(email, password);
+    loginUser(email, password)
+      .then((result) => {
+        if (result.user) {
+          Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Login Successfull!",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+
+          navigate("/");
+        }
+      })
+      .catch((error) => {
+        Swal.fire({
+          position: "top-end",
+          icon: "error",
+          title: "User Not Found",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+      });
   };
 
   return (

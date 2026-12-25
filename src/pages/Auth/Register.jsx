@@ -17,12 +17,35 @@ const Register = () => {
     const password = from.password.value;
 
     createUser(email, password)
-      .then((result) => {
+      .then(async (result) => {
         if (result.user) {
-          return updateUserProfile(name);
+          // Update Firebase Profile
+          await updateUserProfile(name);
+
+          // send user data to mongodb
+          const userInfo = {
+            name: name,
+            email: email,
+            uid: result.user.uid,
+            role: "user",
+            createdAt: new Date(),
+          };
+          const response = await fetch(`http://localhost:3000/user`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(userInfo),
+          });
+          if (!response.ok) {
+            throw new Error("Failed to save user in MongoDB");
+          }
+          return response.json();
         }
       })
-      .then(() => {
+      .then((data) => {
+        console.log("MongoDB", data);
+
         Swal.fire({
           position: "top-end",
           icon: "success",
