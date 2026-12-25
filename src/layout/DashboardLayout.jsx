@@ -4,14 +4,16 @@ import DashNav from "../pages/Dashboard/DashNav";
 
 const DashboardLayout = () => {
   return (
-    <div className="flex w-full">
+    <div className="flex w-full bg-[#eff2fb]">
       <aside className="w-0 lg:w-[20%]">
         <DashSideBar />
       </aside>
 
       <main className="w-full lg:w-[80%]">
         <DashNav />
-        <Outlet />
+        <div className="">
+          <Outlet />
+        </div>
       </main>
     </div>
   );
