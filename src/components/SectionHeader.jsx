@@ -2,7 +2,7 @@ import React from "react";
 
 const SectionHeader = ({ title, description }) => {
   return (
-    <div>
+    <div className="pb-6 md:pb-8 lg:pb-10 2xl:pb-12">
       <h2 className="text-[25px] md:text-[30px] lg:text-[35px] font-medium md:font-semibold lg:font-bold text-[#05264e]">
         {title}
       </h2>

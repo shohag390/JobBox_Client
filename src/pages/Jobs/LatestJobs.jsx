@@ -10,6 +10,8 @@ const LatestJobs = () => {
           "Explore the different types of available jobs to apply discover which is right for you."
         }
       />
+
+      <div className="h-10 w-full bg-amber-200"></div>
     </div>
   );
 };
